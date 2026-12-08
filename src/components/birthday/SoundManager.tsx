@@ -2,7 +2,7 @@ import { useCallback, useMemo, useRef } from "react";
 import { AUDIO_ASSETS } from "@/config/birthday";
 import { clampVolume, isAudioMuted } from "@/utils/audioUtils";
 const AUDIO_URLS = {
-    bgMusic: AUDIO_ASSETS.bgmUrl || "https://cdn.pixabay.com/audio/2024/09/03/audio_73147814c8.mp3",
+    bgMusic: AUDIO_ASSETS.bgmUrl || "/audio/background-music.mp3",
     typeClick: "https://www.soundjay.com/communication/sounds/typing-on-computer-keyboard-01.mp3",
     whoosh: "https://cdn.pixabay.com/audio/2022/03/24/audio_1c5e3e06.mp3",
     reveal: "https://cdn.pixabay.com/audio/2021/08/04/audio_bb630cc098.mp3",
@@ -24,8 +24,12 @@ class AudioManager {
     private lastTypeClickTime = 0;
 
     start() {
-        if (this.started)
+        if (this.started) {
+            if (!this.muted && this.bgMusic && this.bgMusic.paused) {
+                this.bgMusic.play().catch(() => {});
+            }
             return;
+        }
         this.started = true;
         this.playBgMusic();
     }
@@ -34,17 +38,24 @@ class AudioManager {
             this.bgMusic = new Audio(AUDIO_URLS.bgMusic);
             this.bgMusic.loop = true;
             this.bgMusic.volume = this.muted ? 0 : 0.25;
-            this.bgMusic.play().catch(() => {
-                const playOnInteraction = () => {
-                    this.bgMusic?.play().catch(() => {});
-                    ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
-                        document.removeEventListener(evt, playOnInteraction);
-                    });
-                };
-                ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
-                    document.addEventListener(evt, playOnInteraction, { passive: true });
-                });
+            this.bgMusic.addEventListener("error", () => {
+                console.debug("Background music failed to load:", AUDIO_URLS.bgMusic);
             });
+            if (!this.muted) {
+                this.bgMusic.play().catch(() => {
+                    const playOnInteraction = () => {
+                        if (!this.muted) {
+                            this.bgMusic?.play().catch(() => {});
+                        }
+                        ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
+                            document.removeEventListener(evt, playOnInteraction);
+                        });
+                    };
+                    ['click', 'touchstart', 'pointerdown'].forEach((evt) => {
+                        document.addEventListener(evt, playOnInteraction, { passive: true });
+                    });
+                });
+            }
         }
         catch (e) {
             console.debug("Autoplay failed or blocked:", e);
@@ -83,9 +94,20 @@ class AudioManager {
     }
     setMuted(muted: boolean) {
         this.muted = muted;
+        if (!this.started && !muted) {
+            this.start();
+        }
         if (this.bgMusic) {
             this.bgMusic.volume = muted ? 0 : 0.25;
+            if (muted) {
+                this.bgMusic.pause();
+            } else if (this.bgMusic.paused) {
+                this.bgMusic.play().catch(() => {});
+            }
         }
+    }
+    getMuted() {
+        return this.muted;
     }
     playEffect(type: SoundEffectType, volume = 0.4) {
         if (this.muted || AUDIO_ASSETS.soundEffectsEnabled === false)

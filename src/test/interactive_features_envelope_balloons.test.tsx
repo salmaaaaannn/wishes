@@ -79,13 +79,13 @@ describe("Interactive Features: EnvelopeLetterScene and BalloonPopGame", () => {
     describe("EnvelopeLetterScene", () => {
         it("renders initial closed envelope state with wax seal and title", () => {
             render(<EnvelopeLetterScene autoOpen={false} />);
-            expect(screen.getByText(/Meanwhile the surprise/i)).toBeInTheDocument();
+            expect(screen.getByText(/A Little Something From My Heart/i)).toBeInTheDocument();
             expect(screen.getByText(/Tap to open letter/i)).toBeInTheDocument();
         });
 
         it("opens envelope and extracts parchment letter when tapped", async () => {
             render(<EnvelopeLetterScene autoOpen={false} />);
-            const envelope = screen.getByText(/Meanwhile the surprise/i).closest("div");
+            const envelope = screen.getByText(/A Little Something From My Heart/i).closest("div");
             expect(envelope).toBeDefined();
 
             act(() => {
@@ -97,7 +97,7 @@ describe("Interactive Features: EnvelopeLetterScene and BalloonPopGame", () => {
                 vi.advanceTimersByTime(1000);
             });
 
-            expect(screen.getByText(/A Message From My Heart/i)).toBeInTheDocument();
+            expect(screen.getByText(/A Little Something From My Heart/i)).toBeInTheDocument();
         });
 
         it("types handwritten cursive text across timer ticks", async () => {
@@ -108,7 +108,7 @@ describe("Interactive Features: EnvelopeLetterScene and BalloonPopGame", () => {
                 vi.advanceTimersByTime(2000);
             });
 
-            expect(screen.getByText(/A Message From My Heart/i)).toBeInTheDocument();
+            expect(screen.getByText(/A Little Something From My Heart/i)).toBeInTheDocument();
 
             // Advance timer with state re-renders
             for (let i = 0; i < 250; i++) {

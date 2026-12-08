@@ -312,8 +312,8 @@ export const PhotoGallery = () => {
 
         
         {photos.length > 1 && (
-          <div className="flex flex-wrap sm:flex-nowrap justify-center mt-8 sm:mt-20 gap-3 sm:gap-8 px-2">
-            {photos.map((photo, i) => (<motion.div key={i} role="button" tabIndex={0} aria-label={`View photo ${i + 1}: ${photo.caption}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveIndex(i); } }} onClick={() => setActiveIndex(i)} whileHover={!isMobile ? { scale: 1.15, y: -10, rotate: i % 2 === 0 ? 2 : -2 } : undefined} whileTap={{ scale: 0.9 }} className={`relative cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden w-16 h-16 sm:w-28 sm:h-28 md:w-40 md:h-40 border-2 sm:border-4 transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-primary ${i === activeIndex ? "border-primary scale-105 sm:scale-110 shadow-[0_12px_30px_rgba(var(--color-primary-rgb,255,107,107),0.4)]" : "border-transparent opacity-40 hover:opacity-100"}`}>
+          <div className="flex flex-wrap justify-center mt-8 sm:mt-16 gap-3 sm:gap-5 px-2 max-w-5xl mx-auto">
+            {photos.map((photo, i) => (<motion.div key={i} role="button" tabIndex={0} aria-label={`View photo ${i + 1}: ${photo.caption}`} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActiveIndex(i); } }} onClick={() => setActiveIndex(i)} whileHover={!isMobile ? { scale: 1.12, y: -6, rotate: i % 2 === 0 ? 2 : -2 } : undefined} whileTap={{ scale: 0.9 }} className={`relative cursor-pointer rounded-2xl sm:rounded-3xl overflow-hidden w-16 h-16 sm:w-24 sm:h-24 md:w-28 md:h-28 border-2 sm:border-4 transition-all duration-500 focus:outline-none focus:ring-2 focus:ring-primary ${i === activeIndex ? "border-primary scale-105 sm:scale-110 shadow-[0_12px_30px_rgba(var(--color-primary-rgb,255,107,107),0.4)]" : "border-transparent opacity-50 hover:opacity-100"}`}>
                 <img
                   src={fallbackUrls[photo.key] || photo.src}
                   alt={photo.caption || `Celebration photo memory thumbnail ${i + 1}`}

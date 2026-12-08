@@ -16,11 +16,11 @@ import { VideoGallery } from "./VideoGallery";
 import { ShareCelebrationModal } from "./ShareCelebrationModal";
 import { useBirthdayStore } from "@/features/core/store/useBirthdayStore";
 import { useTranslation } from "@/i18n";
-import { Car, Trophy, Share2 } from "lucide-react";
+import { Car, Trophy } from "lucide-react";
 import { BalloonPopGame } from "./BalloonPopGame";
 import { EnvelopeLetterScene } from "./EnvelopeLetterScene";
+import { ApologyLetterScene } from "./ApologyLetterScene";
 import { WishDeck } from "./WishDeck";
-import { SoundToggle } from "./SoundToggle";
 import { getTemplateEmojiKit, normalizeToEmoji } from "@/config/emojiKits";
 
 export const MainBirthday = () => {
@@ -154,7 +154,6 @@ export const MainBirthday = () => {
     const sparkleCount = isMobile ? 4 : 6;
     const balloonCount = isMobile ? 4 : 6;
     return (<div onMouseMove={shouldAnimate ? handleMouseMove : undefined} className={`min-h-screen transition-opacity duration-1000 w-full max-w-[100vw] overflow-x-hidden ${visible ? "opacity-100" : "opacity-0"} ${megaSurprise ? "animate-screen-shake" : ""}`} style={{ background: 'transparent' }}>
-      <SoundToggle />
       <Balloons count={balloonCount}/>
       <Sparkles count={sparkleCount}/>
 
@@ -169,33 +168,37 @@ export const MainBirthday = () => {
           </motion.div>))}
       </AnimatePresence>
 
-      
-      <motion.header initial="hidden" animate="visible" variants={containerVariants} className="relative min-h-[92vh] flex flex-col items-center justify-center text-center px-4 py-10 overflow-hidden">
+      {/* Scene 2: Birthday Celebration Hero */}
+      <motion.header initial="hidden" animate="visible" variants={containerVariants} className="relative min-h-[78vh] flex flex-col items-center justify-center text-center px-4 pt-16 pb-8 overflow-hidden">
         <motion.div style={{ x: springX, y: springY }} className="absolute inset-0 pointer-events-none flex items-center justify-center">
-          <div className="w-[150%] h-[150%] bg-[radial-gradient(circle,var(--color-primary)_0%,transparent_70%)] opacity-[0.05]"/>
+          <div className="w-[150%] h-[150%] bg-[radial-gradient(circle,var(--color-primary)_0%,transparent_70%)] opacity-[0.06]"/>
         </motion.div>
 
         <motion.div variants={itemVariants} className="mb-3 relative z-10">
           <div className="flex justify-center mb-3 scale-90 sm:scale-95"><HeartProgression stage={4}/></div>
-          <motion.div whileHover={shouldAnimate ? { scale: 1.2, rotate: relationship === 'friend' ? [0, -10, 10, 0] : [0, -5, 5, 0] } : undefined} whileTap={{ scale: 0.9 }} className="text-6xl sm:text-7xl md:text-8xl mb-2 cursor-pointer drop-shadow-[0_0_50px_var(--color-primary)]" onClick={handleCakeClick}>
+          <motion.div whileHover={shouldAnimate ? { scale: 1.2, rotate: [0, -5, 5, 0] } : undefined} whileTap={{ scale: 0.9 }} className="text-6xl sm:text-7xl md:text-8xl mb-2 cursor-pointer drop-shadow-[0_0_50px_var(--color-primary)]" onClick={handleCakeClick}>
             🎂
           </motion.div>
           {cakeClicks > 0 && cakeClicks < 7 && (<p className="text-primary font-bold animate-pulse">{t('common.clickMoreTimes', { count: 7 - cakeClicks })}</p>)}
         </motion.div>
 
-        <motion.h1 variants={itemVariants} className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-2 break-words leading-tight px-2">
-          <span className="bg-gradient-to-r from-[var(--color-primary)] via-[hsl(45,100%,75%)] to-[hsl(200,80%,70%)] bg-clip-text text-transparent animate-gradient-shift drop-shadow-[0_4px_30px_rgba(255,255,255,0.3)]">
+        <motion.h1 variants={itemVariants} className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black mb-3 break-words leading-tight px-2">
+          <span className="bg-gradient-to-r from-rose-100 via-pink-200 to-purple-200 bg-clip-text text-transparent drop-shadow-[0_4px_30px_rgba(244,114,182,0.3)]">
             {age
               ? (!isHindi && !isBengali && !isFrench
                   ? `Happy ${age}${age % 100 >= 11 && age % 100 <= 13 ? 'th' : age % 10 === 1 ? 'st' : age % 10 === 2 ? 'nd' : age % 10 === 3 ? 'rd' : 'th'} Birthday`
                   : t('common.happyNthBirthday', { age }))
-              : t('common.happyBirthday')}
+              : t('common.happyBirthday')},
           </span>
         </motion.h1>
 
-        <motion.h2 variants={itemVariants} className="font-display text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black text-foreground animate-glow-pulse mb-5 break-words leading-none px-2">
-          <TypeWriter text={`${name}!`} speed={120} delay={1500} cursor={false}/>
+        <motion.h2 variants={itemVariants} className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black text-foreground animate-glow-pulse mb-5 break-words leading-none px-2">
+          <TypeWriter text={`${name} ❤️`} speed={95} delay={900} cursor={false}/>
         </motion.h2>
+
+        <motion.p variants={itemVariants} className="font-body text-base sm:text-xl md:text-2xl text-rose-100/85 max-w-2xl mx-auto font-light leading-relaxed px-2 mb-6">
+          May your day be filled with smiles, happiness and beautiful moments.
+        </motion.p>
 
         {/* Env-Driven Personalization Interests Pill Strip */}
         {(config.interests || []).length > 0 && (
@@ -215,26 +218,25 @@ export const MainBirthday = () => {
         )}
       </motion.header>
 
-      
-      
-
-      {config.showPhotoSection && <PhotoGallery />}
-
-      {/* Interactive Pop The Balloons Mini-Game */}
-      <BalloonPopGame />
-
-      {config.showCakeSection && (<section id="cake-section" className="relative z-20 px-4 pb-16 sm:pb-32">
-        <motion.div initial={{ opacity: 0, y: 100 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px" }} transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }} className="text-center">
+      {/* Scene 2 Continued: Interactive 3D Birthday Cake */}
+      {config.showCakeSection && (<section id="cake-section" className="relative z-20 px-4 pb-16 sm:pb-24">
+        <motion.div initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "0px" }} transition={{ duration: 1.0, ease: [0.22, 1, 0.36, 1] }} className="text-center">
           <CakeCutting />
         </motion.div>
       </section>)}
 
-      {/* Interactive 3D Opening Envelope & Love Letter Section */}
-      <section className="relative z-20 flex justify-center px-4 pb-32 pt-8">
+      {/* Scene 3: Her Photo Gallery */}
+      {config.showPhotoSection && <PhotoGallery />}
+
+      {/* Scene 4: A Birthday Letter */}
+      <section id="birthday-letter-section" className="relative z-20 flex justify-center px-4 pb-20 pt-8">
         <div className="max-w-4xl w-full">
           <EnvelopeLetterScene />
         </div>
       </section>
+
+      {/* Scene 5: A Sincere Apology */}
+      <ApologyLetterScene />
 
       
       {config.interests?.some(i => i.toLowerCase().includes('car')) && (<div className="relative h-20 w-full overflow-hidden opacity-30 pointer-events-none mb-10">
@@ -250,10 +252,8 @@ export const MainBirthday = () => {
         </div>)}
 
       {config.showQuizSection && <BirthdayQuiz />}
-
-      
-      {/* Tinder-Style Wishes Deck */}
-      <WishDeck />
+      {config.showQuizSection && <BalloonPopGame />}
+      {config.showQuizSection && <WishDeck />}
 
       {config.showGiftSection && <section className="relative z-20 px-4 pb-20">
         <div className="max-w-6xl mx-auto">
@@ -317,7 +317,7 @@ export const MainBirthday = () => {
       </AnimatePresence>
 
       
-      {/* Interactive Celebration Buttons */}
+      {config.showGiftSection && (
       <section className="relative z-20 flex flex-wrap justify-center gap-4 sm:gap-6 px-4 pb-32">
         {[
             { label: isFrench ? "🎊 Canon !" : isBengali ? "🎊 কামান!" : isHindi ? "🎊 तोप!" : "🎊 Cannon!", color: primaryColor, action: fireCannon },
@@ -332,32 +332,23 @@ export const MainBirthday = () => {
             {btn.label}
           </motion.button>))}
       </section>
+      )}
 
       {config.showHeartTreeSection && <HeartTree delay={500}/>}
       
       {config.showVideoSection && <VideoGallery />}
 
-      
-
+      {/* Scene 6: Final Birthday Screen */}
       {config.showFinalSurprise && <FinalSurprise />}
 
-      <footer className="relative z-20 text-center py-20 bg-gradient-to-t from-black/60 to-transparent w-full">
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <button
-            type="button"
-            onClick={() => setShareOpen(true)}
-            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/90 text-xs sm:text-sm font-semibold tracking-wider transition-all duration-300 shadow-xl hover:scale-105"
-          >
-            <Share2 size={16} className="text-primary" />
-            <span>{isFrench ? "Partager ou Créer une Surprise ✨" : isBengali ? "সারপ্রাইজ শেয়ার বা নতুন তৈরি করুন ✨" : isHindi ? "सरप्राइज शेयर करें या नया बनाएं ✨" : "Share Surprise or Create Yours ✨"}</span>
-          </button>
-        </div>
-        <p className="text-white/30 text-sm tracking-[0.15em]">
-          {isFrench ? "Avec amour de" : isBengali ? "ভালোবাসায়" : isHindi ? "प्यार से" : "With love from"}{' '}
-          <span className="text-white/50 font-semibold">{senderName || 'Someone Special'}</span>
-        </p>
-        <p className="mt-2 text-white/10 text-[10px] tracking-[0.3em] uppercase">
-          Birthday Bloom ✨
+      <footer className="relative z-20 text-center py-14 bg-[#090209] w-full">
+        {senderName && (
+          <p className="text-rose-100/40 text-sm tracking-[0.15em]">
+            With warmest wishes from <span className="text-rose-100/70 font-semibold">{senderName}</span>
+          </p>
+        )}
+        <p className="mt-2 text-white/15 text-[10px] tracking-[0.3em] uppercase">
+          Happy Birthday, {name} ✨
         </p>
       </footer>
 

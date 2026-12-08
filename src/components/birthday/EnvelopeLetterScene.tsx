@@ -256,14 +256,16 @@ export const EnvelopeLetterScene = ({
                             <span className="text-3xl sm:text-4xl inline-block drop-shadow-[0_0_15px_rgba(255,42,109,0.5)]">
                                 💜
                             </span>
-                            <h3 className="font-display italic text-2xl sm:text-3xl text-white font-bold tracking-wide mt-2 drop-shadow-lg">
-                                {isFrench
-                                    ? "Pendant ce temps, la surprise 😭💌"
-                                    : isBengali
-                                        ? "এদিকে তোমার জন্য বিশেষ চিঠি 😭💌"
-                                        : isHindi
-                                            ? "इस बीच एक प्यारा सा सरप्राइज 😭💌"
-                                            : "Meanwhile the surprise 😭💌"}
+                            <h3 className="font-script text-2xl sm:text-4xl text-white font-bold tracking-wide mt-2 drop-shadow-lg">
+                                {config.letterTitle || (
+                                    isFrench
+                                        ? "Un Message de Mon Cœur ❤️"
+                                        : isBengali
+                                            ? "আমার হৃদয়ের এক বিশেষ চিঠি ❤️"
+                                            : isHindi
+                                                ? "मेरे दिल से एक छोटी सी बात ❤️"
+                                                : "A Little Something From My Heart ❤️"
+                                )}
                             </h3>
                         </motion.div>
 
@@ -381,7 +383,7 @@ export const EnvelopeLetterScene = ({
 
                         {/* Title Header */}
                         <div className="relative z-10 text-center mb-6 sm:mb-8 pr-12 sm:pr-14">
-                            <h2 className="font-display italic text-2xl sm:text-4xl font-bold text-[#3B1F2B] tracking-tight drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
+                            <h2 className="font-script text-3xl sm:text-4xl font-bold text-[#3B1F2B] tracking-wide drop-shadow-[0_1px_2px_rgba(255,255,255,0.8)]">
                                 {config.letterTitle || (
                                     isFrench
                                         ? "Un Message de Mon Cœur"
@@ -389,7 +391,7 @@ export const EnvelopeLetterScene = ({
                                             ? "আমার হৃদয়ের এক বিশেষ চিঠি"
                                             : isHindi
                                                 ? "मेरे दिल का एक पैग़ाम"
-                                                : "A Message From My Heart"
+                                                : "A Little Something From My Heart ❤️"
                                 )}
                             </h2>
                             <div className="flex justify-center items-center gap-2 mt-1.5 text-purple-600 text-base sm:text-lg">
@@ -400,8 +402,8 @@ export const EnvelopeLetterScene = ({
                             </div>
                         </div>
 
-                        {/* Live Handwritten Cursive Text Body on Parchment */}
-                        <div className="relative z-10 font-script text-xl sm:text-2xl md:text-[1.65rem] text-[#24120B] leading-relaxed sm:leading-[1.75] tracking-wide min-h-[220px] whitespace-pre-line select-none font-medium drop-shadow-[0_0.5px_1px_rgba(255,255,255,0.7)]">
+                        {/* Readable Body Typography on Parchment */}
+                        <div className="relative z-10 font-body text-base sm:text-lg md:text-[1.125rem] text-[#2B1B17] leading-relaxed sm:leading-[1.85] tracking-normal min-h-[220px] whitespace-pre-line select-none font-medium drop-shadow-[0_0.5px_1px_rgba(255,255,255,0.7)]">
                             {displayedContent}
                             {!isTypingDone && (
                                 <span className="inline-block w-[2.5px] h-[1.1em] ml-1 bg-[#C9184A] animate-blink align-middle shadow-[0_0_8px_rgba(201,24,74,0.7)]" />
@@ -410,8 +412,8 @@ export const EnvelopeLetterScene = ({
 
                         {/* Luxury Stationery Footer / Sign-off & Stickers */}
                         <div className="relative z-10 mt-8 pt-4 border-t border-[#D4AF37]/35 flex items-center justify-between">
-                            <div className="font-script text-lg sm:text-xl md:text-2xl text-[#5C3215] font-bold tracking-wide">
-                                {senderName ? `— ${senderName}` : `— Yours Forever 💕`}
+                            <div className="font-script text-xl sm:text-2xl text-[#5C3215] font-bold tracking-wide">
+                                {senderName ? `— ${senderName}` : `— With Warmest Wishes ❤️`}
                             </div>
                             <div className="flex items-center gap-1.5 text-3xl sm:text-4xl filter drop-shadow-[0_4px_8px_rgba(0,0,0,0.15)] select-none animate-subtle-float">
                                 {emojiKit.accent?.length > 0

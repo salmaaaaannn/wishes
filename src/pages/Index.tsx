@@ -14,6 +14,7 @@ import { FireflyEffect } from "@/components/birthday/FireflyEffect";
 import { ShootingStars } from "@/components/birthday/ShootingStars";
 import { EmojiCursorTrail } from "@/components/birthday/EmojiCursorTrail";
 import { PremiumFireworks } from "@/components/birthday/PremiumFireworks";
+import { SoundToggle } from "@/components/birthday/SoundToggle";
 import { isPasswordRequired } from "@/utils/password";
 import { useTranslation } from "@/i18n";
 
@@ -36,11 +37,14 @@ const Index = () => {
     useDynamicTheme();
     useDynamicSEO(config);
 
-    return (<main aria-label="Birthday Celebration Experience" className="min-h-screen transition-colors duration-1000 relative overflow-hidden" style={{ background: 'var(--bg-gradient, #1a0515)' }}>
+    return (<main aria-label="Birthday Celebration Experience" className="min-h-screen transition-colors duration-1000 relative overflow-x-hidden" style={{ background: 'var(--bg-gradient, #1a0515)' }}>
       {/* Dreamy Ambient Bokeh Auras (Zero-filter GPU-optimized multi-stop radial gradients) */}
-      <div className="fixed top-[5%] left-[8%] w-[38rem] h-[38rem] rounded-full bg-[radial-gradient(circle,rgba(255,75,130,0.16)_0%,rgba(255,75,130,0.08)_40%,transparent_70%)] pointer-events-none animate-subtle-float" />
-      <div className="fixed top-[20%] right-[8%] w-[34rem] h-[34rem] rounded-full bg-[radial-gradient(circle,rgba(255,200,100,0.14)_0%,rgba(255,200,100,0.05)_40%,transparent_70%)] pointer-events-none animate-pulse" />
-      <div className="fixed bottom-[10%] left-[25%] w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,rgba(180,60,140,0.15)_0%,rgba(180,60,140,0.06)_40%,transparent_70%)] pointer-events-none" />
+      <div className="fixed top-[5%] left-[8%] w-[38rem] h-[38rem] rounded-full bg-[radial-gradient(circle,rgba(244,114,182,0.16)_0%,rgba(244,114,182,0.08)_40%,transparent_70%)] pointer-events-none animate-subtle-float" />
+      <div className="fixed top-[20%] right-[8%] w-[34rem] h-[34rem] rounded-full bg-[radial-gradient(circle,rgba(192,132,252,0.15)_0%,rgba(192,132,252,0.05)_40%,transparent_70%)] pointer-events-none animate-pulse" />
+      <div className="fixed bottom-[10%] left-[25%] w-[42rem] h-[42rem] rounded-full bg-[radial-gradient(circle,rgba(255,240,245,0.10)_0%,rgba(180,60,140,0.06)_40%,transparent_70%)] pointer-events-none" />
+
+      {/* Persistent Background Music Control across all scenes */}
+      {phase !== "unlock" && <SoundToggle />}
 
       {/* Lightweight ambient effects — reduced for performance */}
       <EmojiCursorTrail />
@@ -58,7 +62,7 @@ const Index = () => {
       <div className="vignette"/>
 
       {/* Skip button */}
-      {phase !== "main" && phase !== "unlock" && config.showSkipButton !== false && (<button onClick={() => {
+      {phase !== "main" && phase !== "unlock" && phase !== "splash" && config.showSkipButton !== false && (<button onClick={() => {
           setPhase("main");
           setFireworksRunKey((key) => key + 1);
         }} aria-label={t('common.skip')} className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 px-4 py-2 sm:px-5 sm:py-2.5 bg-white/10 hover:bg-white/20 border border-white/15 backdrop-blur-sm rounded-full text-white/75 hover:text-white text-[11px] sm:text-xs tracking-[0.18em] uppercase transition-all duration-300 shadow-lg active:scale-95">
@@ -72,13 +76,17 @@ const Index = () => {
                     setPhase("unlock");
                 }
                 else {
-                    setPhase("intro");
+                    setPhase("main");
+                    setFireworksRunKey((key) => key + 1);
                 }
             }}/>
           </motion.div>)}
 
         {phase === "unlock" && (<motion.div key="unlock" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.6 }} className="fixed inset-0 z-50 flex items-center justify-center">
-            <PasswordUnlock onUnlock={() => setPhase("intro")}/>
+            <PasswordUnlock onUnlock={() => {
+                setPhase("main");
+                setFireworksRunKey((key) => key + 1);
+            }}/>
           </motion.div>)}
 
         {phase === "intro" && (<motion.div key="intro" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.95 }} transition={{ duration: 0.85, ease: "easeOut" }}>

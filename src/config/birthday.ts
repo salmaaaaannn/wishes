@@ -47,6 +47,6 @@ export const PHOTO_ASSETS = {
 };
 
 export const AUDIO_ASSETS = {
-    bgmUrl: envBgm,
+    bgmUrl: envBgm || "/audio/background-music.mp3",
     soundEffectsEnabled: envSoundEffects,
 };

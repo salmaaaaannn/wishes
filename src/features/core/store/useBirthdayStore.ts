@@ -139,24 +139,58 @@ const parseEnvJson = <T>(value: unknown): T | null => {
         return null;
     }
 };
-const envName = parseEnvString(import.meta.env.VITE_BIRTHDAY_NAME, import.meta.env.VITE_USER_NAME);
+const DEFAULT_FARHAT_PHOTOS = [
+    "/images/farhat/farhat-01.jpg",
+    "/images/farhat/farhat-02.jpg",
+    "/images/farhat/farhat-03.jpg",
+    "/images/farhat/farhat-04.jpg",
+    "/images/farhat/farhat-05.jpg",
+    "/images/farhat/farhat-06.jpg",
+    "/images/farhat/farhat-07.jpg",
+    "/images/farhat/farhat-08.jpg",
+];
+
+const DEFAULT_FARHAT_CAPTIONS = [
+    "Radiant as always ✨",
+    "A moment of pure grace 🌸",
+    "Wishing you endless smiles ❤️",
+    "Elegance in every frame 💫",
+    "May your light always shine 🌟",
+    "Celebrating you today 🎂",
+    "Warmth and happiness always 💖",
+    "Here's to a beautiful year ahead ✨",
+];
+
+const DEFAULT_FARHAT_LETTER = `Farhat,
+
+On your special day, I just want to wish you all the happiness this world has to offer.
+
+May your smile never fade, may your dreams come true, and may every new chapter of your life bring you beautiful opportunities and peaceful moments.
+
+You deserve happiness, love, success and all the beautiful things life has to offer.
+
+No matter where life takes us, I genuinely hope you keep smiling and achieve everything you've ever wished for.
+
+Have the most beautiful birthday. ❤️`;
+
+const envName = parseEnvString(import.meta.env.VITE_BIRTHDAY_NAME, import.meta.env.VITE_USER_NAME) || 'Farhat Khan';
 const rawRel = parseEnvString(
     import.meta.env.VITE_BIRTHDAY_RELATIONSHIP,
     import.meta.env.VITE_RELATIONSHIP,
     import.meta.env.VITE_THEME,
     import.meta.env.VITE_ROLE
 );
-const envRelationship: RelationshipType = normalizeRelationship(rawRel);
+const envRelationship: RelationshipType = normalizeRelationship(rawRel || 'partner');
 
 const rawGender = parseEnvString(import.meta.env.VITE_BIRTHDAY_GENDER, import.meta.env.VITE_GENDER);
-const envGender: GenderType = normalizeGender(rawGender);
+const envGender: GenderType = normalizeGender(rawGender || 'female');
 
 const envColor = parseEnvString(import.meta.env.VITE_BIRTHDAY_COLOR, import.meta.env.VITE_THEME_COLOR, import.meta.env.VITE_FAVORITE_COLOR) ||
-    (envRelationship === 'partner' ? '#FF2A6D' : envRelationship === 'friend' ? '#00D2FF' : '#FF6B6B');
+    (envRelationship === 'partner' ? '#F472B6' : envRelationship === 'friend' ? '#00D2FF' : '#FF6B6B');
 const envMessage = parseEnvString(import.meta.env.VITE_BIRTHDAY_CUSTOM_MESSAGE, import.meta.env.VITE_CUSTOM_MESSAGE);
 const envSenderName = parseEnvString(import.meta.env.VITE_BIRTHDAY_WISHER_NAME, import.meta.env.VITE_WISHER_NAME);
 const envAge = parseEnvNumber(import.meta.env.VITE_BIRTHDAY_AGE, null);
-let envDate: Date | null = null;
+let envDate: Date | null = new Date('2005-12-09T00:00:00');
 try {
     if (import.meta.env.VITE_BIRTHDAY_DATE) {
         const cleanDate = import.meta.env.VITE_BIRTHDAY_DATE.replace('TH', 'T');
@@ -164,7 +198,7 @@ try {
     }
 }
 catch (_e) {
-    envDate = null;
+    envDate = new Date('2005-12-09T00:00:00');
 }
 const envItems = parseEnvList(import.meta.env.VITE_BIRTHDAY_INTERESTS, import.meta.env.VITE_FAVORITE_ITEMS);
 const envFavoriteEmojis = parseEnvList(import.meta.env.VITE_FAVORITE_EMOJIS, import.meta.env.VITE_BIRTHDAY_EMOJIS);
@@ -216,23 +250,24 @@ for (const source of rawPhotoSources) {
         }
     }
 }
-const envPhotos = collectedPhotos;
-const envPhotoCaptions = parseEnvList(import.meta.env.VITE_PHOTO_CAPTIONS);
+const envPhotos = collectedPhotos.length > 0 ? collectedPhotos : DEFAULT_FARHAT_PHOTOS;
+const parsedCaptions = parseEnvList(import.meta.env.VITE_PHOTO_CAPTIONS);
+const envPhotoCaptions = parsedCaptions.length > 0 ? parsedCaptions : DEFAULT_FARHAT_CAPTIONS;
 const envVideos = [
     import.meta.env.VITE_VIDEO_1,
     import.meta.env.VITE_VIDEO_2,
     import.meta.env.VITE_VIDEO_3,
 ].map(parseEnvString).filter(Boolean) as string[];
-const envLetterTitle = parseEnvString(import.meta.env.VITE_BIRTHDAY_LETTER_TITLE, import.meta.env.VITE_CARD_TITLE_SURPRISE);
-const envLetterOverride = parseEnvString(import.meta.env.VITE_BIRTHDAY_LETTER_OVERRIDE).replace(/\\n/g, '\n');
+const envLetterTitle = parseEnvString(import.meta.env.VITE_BIRTHDAY_LETTER_TITLE, import.meta.env.VITE_CARD_TITLE_SURPRISE) || 'A Little Something From My Heart ❤️';
+const envLetterOverride = parseEnvString(import.meta.env.VITE_BIRTHDAY_LETTER_OVERRIDE).replace(/\\n/g, '\n') || DEFAULT_FARHAT_LETTER;
 const envShowCake = parseEnvBoolean(import.meta.env.VITE_SHOW_CAKE_SECTION, true);
 const envShowPhotos = parseEnvBoolean(import.meta.env.VITE_SHOW_PHOTO_SECTION ?? import.meta.env.VITE_SHOW_PHOTOS_SECTION, true);
-const envShowQuiz = parseEnvBoolean(import.meta.env.VITE_SHOW_QUIZ_SECTION, true);
-const envShowHeartTree = parseEnvBoolean(import.meta.env.VITE_SHOW_HEART_TREE_SECTION, true);
-const envShowVideo = parseEnvBoolean(import.meta.env.VITE_SHOW_VIDEO_SECTION, true);
+const envShowQuiz = parseEnvBoolean(import.meta.env.VITE_SHOW_QUIZ_SECTION, false);
+const envShowHeartTree = parseEnvBoolean(import.meta.env.VITE_SHOW_HEART_TREE_SECTION, false);
+const envShowVideo = parseEnvBoolean(import.meta.env.VITE_SHOW_VIDEO_SECTION, false);
 const envShowFinalSurprise = parseEnvBoolean(import.meta.env.VITE_SHOW_FINAL_SURPRISE, true);
-const envShowGift = parseEnvBoolean(import.meta.env.VITE_SHOW_GIFT_SECTION, true);
-const envShowSkipButton = parseEnvBoolean(import.meta.env.VITE_SHOW_SKIP_BUTTON, true);
+const envShowGift = parseEnvBoolean(import.meta.env.VITE_SHOW_GIFT_SECTION, false);
+const envShowSkipButton = parseEnvBoolean(import.meta.env.VITE_SHOW_SKIP_BUTTON, false);
 const envReducedMotion = import.meta.env.VITE_REDUCED_MOTION !== undefined
     ? parseEnvBoolean(import.meta.env.VITE_REDUCED_MOTION, false)
     : undefined;
